@@ -1,6 +1,6 @@
 # Investigation of a GUI implementation using WGPU
 
-There are a few GUI projects in Rust - I am mainly looking at Iced for the time being.
+There are a few GUI projects in Rust - I am mainly looking at Iced for the time being, as its main renderer is implemented with wgpu.
 
 ## Investigation of Iced
 
