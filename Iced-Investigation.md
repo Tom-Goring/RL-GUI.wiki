@@ -29,3 +29,9 @@ Implements a `Renderer` struct, which takes a `Backend` type parameter to constr
 ### Next steps in investigation
 
 Investigate how a `TextureView` is used by the `Renderer<Backend>` to draw objects.
+
+## Current flow of drawing a Button
+
+1. `iced_native` defines general button functionality / state, requires a `Renderer` passed to it with correct functionality
+2. `iced_wgpu` defines a `Renderer` type alias - an `iced_graphics::Renderer` with an `iced_wgpu::Backend`
+3. the `iced_wgpu::Backend` is responsible for the actual drawing of the button. Further investigation required.
