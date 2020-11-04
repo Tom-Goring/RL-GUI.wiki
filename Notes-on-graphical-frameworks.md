@@ -12,6 +12,7 @@ Some notes on existing GUI frameworks, state solutions, and rendering crates.
 * Derin
 * Thunderclap
 * RUI
+* Guion
 
 ## GUI Architectures
 * MVC
