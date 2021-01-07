@@ -144,3 +144,23 @@ where
     }
 }
 ```
+
+## Widgets
+A Widget trait is defined, taking two type parameters of `Renderer` and `Message`. The `Renderer` trait here defines a component that can take the state of a user interface and produce an output for it's users. This trait is implemented in `renderer.rs`, where `Output` is defined as a tuple `(Primitive, mouse::Interaction`.
+
+The `Primitive` type here is an enum defined in `primitive.rs`, which defines all possible primitive types:
+1. None
+2. A group of Primitive types
+3. Text
+4. Quad
+5. Image
+6. Svg
+7. Clip
+8. Translate
+9. Mesh2D
+10. Cached
+
+TODO: Add more here
+
+## User Interface
+Iced defines a function that takes a type parameter of an Application, and outputs a `UserInterface` type to be used later in drawing. This type is made of a root `Element`, a `Layer` and some defined bounds.
