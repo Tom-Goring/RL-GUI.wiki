@@ -173,3 +173,35 @@ pub struct UserInterface<'a, Message, Renderer> {
     bounds: Size,
 }
 ```
+
+A Layer defines a `layout::Node` and a hash - the hash being used to avoid expensive redraws if the cached layout has not changed. A `Node` defines the bounds of an element and it's children (`Vec::<Node>`).
+
+The `UserInterface` instance in `application.rs` is given the logical size of the state - which is created before the main event loop begins.
+
+## Application State
+
+```rust
+pub struct State<A: Application> {
+    title: String,
+    mode: Mode,
+    background_color: Color,
+    scale_factor: f64,
+    viewport: Viewport,
+    viewport_version: usize,
+    cursor_position: winit::dpi::PhysicalPosition<f64>,
+    modifiers: winit::event::ModifiersState,
+    application: PhantomData<A>,
+}
+```
+
+My main area of interest here is currently the Viewport, as it seems to play a vital role in determining the layout and bounds of the UI type:
+
+```rust
+pub struct Viewport {
+    physical_size: Size<u32>,
+    logical_size: Size<f32>,
+    scale_factor: f64,
+    projection: Transformation,
+}
+```
+
