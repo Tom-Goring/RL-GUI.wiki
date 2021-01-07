@@ -204,4 +204,15 @@ pub struct Viewport {
     projection: Transformation,
 }
 ```
+A logical pixel is a representation of the proportional sizes of things being rendered, independent of the underlying physical pixels. This enabled smaller and larger images to maintain graphical consistency rather than being scaled up and down just because they are on a screen with more or less pixels.
 
+The `State` `Viewport` field is filled out with information from the window, which in my case will currently be winit.
+
+The state also keeps track of the current cursor position, as the mouse events in winit don't seem to universally pass the location of the mouse when an event is triggered, and thus we must keep track of it ourselves.
+
+## Current TODOs
+1. Create generic type that can be returned from `app.render()`, passed into `compositor.draw()` and drawn.
+2. Create system for handling mouse events
+2.1. Create viewport type
+2.2. Create Message system for Widget type to emit
+2.3. Pass Message type into the `app.update()` function to allow user to define on-event logic.
