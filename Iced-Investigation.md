@@ -165,7 +165,7 @@ TODO: Add more here
 ## User Interface
 Iced defines a function that takes a type parameter of an Application, and outputs a `UserInterface` type to be used later in drawing. This type is made of a root `Element`, a `Layer` and some defined bounds; it also provides the interface for outputting `Messages` that the user can use to define events to update on.
 
-```
+```rust
 pub struct UserInterface<'a, Message, Renderer> {
     root: Element<'a, Message, Renderer>,
     base: Layer,
