@@ -213,6 +213,6 @@ The state also keeps track of the current cursor position, as the mouse events i
 ## Current TODOs
 1. Create generic type that can be returned from `app.render()`, passed into `compositor.draw()` and drawn.
 2. Create system for handling mouse events
-2.1. Create viewport type
-2.2. Create Message system for Widget type to emit
-2.3. Pass Message type into the `app.update()` function to allow user to define on-event logic.
+    1. Create viewport type
+    2. Create Message system for Widget type to emit
+    3. Pass Message type into the `app.update()` function to allow user to define on-event logic.
